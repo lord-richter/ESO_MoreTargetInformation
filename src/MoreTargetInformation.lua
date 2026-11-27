@@ -120,6 +120,7 @@ local UNIT_TYPE_PLAYER = 1
 local ZO_GetAllianceSymbolIcon = ZO_GetAllianceSymbolIcon
 local ZO_GetPlatformClassIcon  = ZO_GetPlatformClassIcon
 local ZO_GetPrimaryPlayerName = ZO_GetPrimaryPlayerName
+local ZO_FormatUserFacingCharacterName = ZO_FormatUserFacingCharacterName
 local zo_iconFormat = zo_iconFormat
 local zo_strformat = zo_strformat
 
@@ -172,10 +173,10 @@ end
 -- ----------------------------------------------------------------------------------------------------------------------
 -- Override ZOS function with ours
 -- ----------------------------------------------------------------------------------------------------------------------
-function ZO_GetPrimaryPlayerNameWithSecondary(displayName, characterName)
-  local primaryName = ZO_GetPrimaryPlayerName(displayName, characterName, true)
-  return primaryName
-end
+--function ZO_GetPrimaryPlayerNameWithSecondary(crossplayDisplayName, characterName, platformDisplayName)
+--  local primaryName = ZO_GetPrimaryPlayerName(crossplayDisplayName, characterName, platformDisplayName, true)
+--  return primaryName
+--end
 
 -- ----------------------------------------------------------------------------------------------------------------------
 -- UI Refresh
@@ -391,7 +392,7 @@ local function MTIOnTargetChange(eventCode)
 
 
     Encounter.name.primary = name
-    Encounter.name.secondary = GetUnitDisplayName(unitTag)
+    Encounter.name.secondary = ZO_FormatUserFacingCharacterName(GetUnitDisplayName(unitTag))
     Encounter.guildname = ""
 
     -- if ignored, summary information, otherwise more detailed
