@@ -171,14 +171,6 @@ local function DisplayMessage(text)
 end
 
 -- ----------------------------------------------------------------------------------------------------------------------
--- Override ZOS function with ours
--- ----------------------------------------------------------------------------------------------------------------------
---function ZO_GetPrimaryPlayerNameWithSecondary(crossplayDisplayName, characterName, platformDisplayName)
---  local primaryName = ZO_GetPrimaryPlayerName(crossplayDisplayName, characterName, platformDisplayName, true)
---  return primaryName
---end
-
--- ----------------------------------------------------------------------------------------------------------------------
 -- UI Refresh
 -- Very brief since it is called so often
 -- ----------------------------------------------------------------------------------------------------------------------
